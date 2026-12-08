@@ -19,6 +19,7 @@ from urllib.request import urlopen
 MARKUP_TAG_PATTERN = re.compile(
     r"</?[A-Za-z][A-Za-z0-9:-]*(?:\s+[^<>]*)?>", re.IGNORECASE
 )
+ASS_OVERRIDE_TAG_PATTERN = re.compile(r"\{\\[^{}]*\}")
 BRACKETED_DESCRIPTION_PATTERN = re.compile(r"\[[^\]]*\]")
 PROMOTIONAL_TEXT_PATTERN = re.compile(r"SimpleFileTranslator", re.IGNORECASE)
 
@@ -150,6 +151,7 @@ def clean_subtitles(subtitles: str) -> str:
 
         caption_text = "\n".join(lines[2:])
         caption_text = MARKUP_TAG_PATTERN.sub("", caption_text)
+        caption_text = ASS_OVERRIDE_TAG_PATTERN.sub("", caption_text)
         caption_text = BRACKETED_DESCRIPTION_PATTERN.sub("", caption_text)
 
         caption_lines = []
